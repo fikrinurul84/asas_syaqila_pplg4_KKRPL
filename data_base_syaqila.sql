@@ -21,21 +21,26 @@ USE `db_jurusan`;
 
 -- Dumping structure for table db_jurusan.tbl_guru
 CREATE TABLE IF NOT EXISTS `tbl_guru` (
-  `id_guru` int(11) unsigned zerofill DEFAULT NULL,
+  `id_guru` int(11) unsigned zerofill NOT NULL,
   `nip` varchar(20) DEFAULT NULL,
   `nama_guru` varchar(100) DEFAULT NULL,
-  `id_mapel` int(11) unsigned zerofill DEFAULT NULL,
+  `id_mapel` int(11) unsigned zerofill NOT NULL AUTO_INCREMENT,
   `no_telepon` varchar(15) DEFAULT NULL,
-  `alamat` varchar(150) DEFAULT NULL
+  `alamat` varchar(150) DEFAULT NULL,
+  PRIMARY KEY (`id_guru`),
+  KEY `id_mapel` (`id_mapel`),
+  CONSTRAINT `FK_tbl_guru_tbl_mapel` FOREIGN KEY (`id_mapel`) REFERENCES `tbl_mapel` (`id_mapel`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Data exporting was unselected.
 
 -- Dumping structure for table db_jurusan.tbl_mapel
 CREATE TABLE IF NOT EXISTS `tbl_mapel` (
-  `id_mapel` int(11) unsigned zerofill DEFAULT NULL,
+  `id_mapel` int(11) unsigned zerofill NOT NULL AUTO_INCREMENT,
   `nama_mapel` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `deskripsi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+  `deskripsi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  PRIMARY KEY (`id_mapel`),
+  KEY `id_mapel` (`id_mapel`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Data exporting was unselected.
